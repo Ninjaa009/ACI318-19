@@ -1,105 +1,19 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC Studio · ACI 318-19</title>
-<style>
-*{box-sizing:border-box}body{margin:0;--bg:#f5f7fa;--paper:white;--ink:#142d48;--muted:#51677a;--line:#dce4ea;--accent:#00766e;background:var(--bg);color:var(--ink);font:16px/1.75 "Leelawadee UI",Tahoma,sans-serif}body.dark{--bg:#101a27;--paper:#182739;--ink:#edf5ff;--muted:#b4c5d6;--line:#33465c;--accent:#61dccc}
-header{background:#102943;color:white;display:flex;align-items:center;gap:16px;padding:13px 4%;position:sticky;top:0;z-index:2}header strong{margin-right:auto;font:700 20px Georgia}header b{color:#70dfcd}button,input{font:inherit;accent-color:#00877e}button,input:not([type=range]){background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px}button{cursor:pointer}button:hover,a:hover,.active{color:var(--accent);background:var(--bg)}a{color:var(--accent)}aside{width:275px;padding:24px 16px;background:var(--paper);position:fixed;top:68px;bottom:0;overflow:auto;border-right:1px solid var(--line)}aside a{display:block;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:6px;font-size:14px}small,aside b{font:bold 12px/2 Arial;letter-spacing:1.4px;color:var(--accent)}aside input{width:100%;margin:16px 0}main{margin-left:275px;padding:32px 4%;max-width:1320px}h1{font-size:clamp(27px,3vw,40px);line-height:1.3;margin:10px 0}h2{font-size:22px;margin:8px 0}p{margin:8px 0 16px}section,article,details{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row b{margin-right:auto}.lab{display:grid;grid-template-columns: minmax(0,1fr) 210px;gap:24px;align-items:center}label{display:block;font-size:14px;color:var(--muted)}output{float:right;font-weight:bold;color:var(--ink)}input[type=range],svg{width:100%;display:block;margin:6px 0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{background:var(--bg);padding:12px;border-radius:8px;font-size:13px;color:var(--muted)}.stats strong{display:block;font-size:21px;color:var(--ink)}blockquote,.note{border-left:4px solid var(--accent);background:var(--bg);padding:12px 16px;margin:14px 0}.warn{border-color:#e88832}article,pre,table{overflow:auto}table{display:block;border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px}img{max-width:100%}#menu{display:none}footer{color:var(--muted);font-size:13px}#quiz input{width:115px}#quiz label{margin:8px 0}#quiz span{display:inline-block;min-width:120px}
-@media(max-width:1050px){.lab{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
-@media(max-width:800px){aside{display:none;top:66px;z-index:3;width:min(95%,340px)}aside.show,#menu{display:block}main{margin:0;padding:20px 4%}header{gap:8px}header strong{font-size:16px}header button{font-size:14px}.stats{grid-template-columns:1fr 1fr}section,article,details{padding:14px}.lab{gap:6px}header b{display:none}}
-</style>
-<header><button id="menu" aria-label="สารบัญ">☰</button><strong>RC Studio <b> / ACI 318-19</b></strong><button id="mode">มุมผู้สอน</button><button id="theme" aria-label="สลับธีม">◐</button></header>
-<aside><small>LEARNING PATH</small><a href="#lab">01　กำลังดัดของคาน</a><a href="#theory">02　ที่มาของสมการ</a><a href="#practice">03　ทดสอบตัวเอง</a><input id="search" placeholder="ค้นหาบท เช่น คาน / Beam" aria-label="ค้นหาบท"><small>REFERENCE　/　27 บท</small><nav></nav></aside>
-<main><div id="lesson">
-<small>STRUCTURAL CONCRETE　 /　 LAB 01　 •　 SI</small>
-<h1>กำลังดัดของคาน ค.ส.ล.</h1>
-<p>ถ้าเพิ่มเหล็กดึงเป็นสองเท่า กำลังดัดจะเพิ่มเป็นสองเท่าหรือไม่? ลองเปลี่ยน Aₛ จาก 1,200 เป็น 2,400 mm² แล้วสังเกตแนวแกนสะเทินและระยะแขนของแรงคู่ควบ</p>
-<div id="teacher" hidden class="note"><b>แผนสอน 15 นาที</b> ให้ผู้เรียนวาดตำแหน่ง c ก่อนปรับเหล็ก (3 นาที) จับคู่คำนวณ C และ T (5 นาที) แล้วลอง Aₛ = 6,000 mm² ที่ค่าอื่นตั้งต้น (4 นาที) ปิดท้ายด้วยการอธิบายว่าทำไมใช้ fᵧ แทน fₛ ไม่ได้เสมอ (3 นาที) ให้คะแนนสมดุล ความเข้ากันได้ และการตีความ φ อย่างละ 1 คะแนน</div>
-<section><div class="row"><b>หน้าตัดและพฤติกรรม ณ กำลังระบุ</b><button id="double">Aₛ 2,400</button><button id="reset">ค่าเริ่มต้น</button></div>
-<div class="lab"><div><svg viewBox="0 0 540 320" role="img" aria-label="หน้าตัด ความเครียด และแรงภายใน"></svg></div><div class="controls"></div></div>
-<div class="stats"></div><div id="status" aria-live="polite"></div>
-<footer>แบบจำลองคานปลอกเดี่ยว หน้าตัดสี่เหลี่ยม ดัดบวกอย่างเดียว เหล็กดึงชั้นเดียว ภาพเหล็กเป็นสัญลักษณ์ ไม่มีการตรวจระยะเรียงจริง</footer></section>
-<section id="theory"><small>01　/　MECHANICS</small><h2>จากการเปลี่ยนรูปสู่สมดุลแรง</h2>
-<p>หน้าตัดยังคงเป็นระนาบหลังดัด จึงได้แผนภาพความเครียดเป็นเส้นตรง ที่ขอบอัดบนให้ εᶜᵤ = 0.003 ส่วนที่แกนสะเทินลึก c มีความเครียดเป็นศูนย์ จากสามเหลี่ยมคล้ายจึงได้</p>
-<blockquote>εₜ / (d − c) = 0.003 / c　 ⇒　 εₜ = 0.003(d − c)/c</blockquote>
-<p>สมมติให้เหล็กยึดเกาะสมบูรณ์ ใช้ Eₛ = 200,000 MPa และตัดกำลังดึงคอนกรีตออก คอนกรีตด้านอัดแทนด้วยบล็อกสี่เหลี่ยมลึก a = β₁c แรงลัพธ์จึงอยู่ที่ a/2 จากขอบบน</p>
-<p>เมื่อไม่มีแรงตามแกน ΣF = 0 จึงได้ C = T ถ้าเหล็กครากแล้ว จะจัดรูปได้ a = Aₛfᵧ/(0.85f′c b) หากยังไม่ครากต้องใช้ fₛ = Eₛεₜ เว็บจึงแบ่งครึ่งช่วง 0 &lt; c &lt; d ซ้ำเพื่อหา C − T = 0 ทั้งสองกรณี</p>
-<blockquote>ΣM รอบเหล็กดึง　 ⇒　 Mₙ = C(d − a/2)</blockquote>
-<p>เมื่อเหล็กคราก การเพิ่ม Aₛ ทำให้แรงดึงเพิ่มตามสัดส่วน แต่บล็อกอัดลึกขึ้นด้วย แขนแรงจึงสั้นลง กำลังดัดจึงเพิ่มน้อยกว่าสัดส่วนเหล็กที่เพิ่ม</p></section>
-<section><small>02　/　WORKED EXAMPLE</small><h2>ตรวจด้วยมือจากค่าที่เลือก</h2><div id="steps"></div>
-<details><summary>ตรวจซ้ำโดยไม่ใช้วิธีแบ่งครึ่งช่วง</summary><p>กำหนด K = 0.85f′c bβ₁ ลอง c = Aₛfᵧ/K ก่อน หาก εₜ ต่ำกว่า εᵧ ให้แทน fₛ = 0.003Eₛ(d − c)/c จะได้ Kc² + Bc − Bd = 0 เมื่อ B = 0.003EₛAₛ เลือกรากบวก c = 2Bd/(B + √(B² + 4KBd))</p><div id="check"></div></details></section>
-<section id="practice"><small>03　/　SELF ASSESSMENT</small><h2>ลองทำโจทย์ใหม่</h2><p id="problem"></p><div id="quiz"></div><div class="row"><button id="grade">ตรวจคำตอบ</button><button id="random">สุ่มโจทย์</button></div><p role="status" id="feedback"></p><details id="answer"><summary>ดูเฉลย</summary><div id="solution"></div></details></section>
-<section><h2>อ่านต่อและตรวจที่มา</h2><p>ACI 318M-19 (SI) · <a href="#22">§22.2–22.3 สมมติฐานและกำลังดัด</a> · <a href="#21">Table 21.2.2 ค่า φ</a> · <a href="#9">§9.3.3.1 ความเหนียวของคาน</a></p>
-<p>บทสรุปเดิมอาจใช้ psi และ in. ให้ตรวจหน่วยทุกครั้ง ตัวอย่างนี้ยังไม่ตรวจเหล็กขั้นต่ำ รายละเอียดเหล็ก แรงเฉือน การโก่งตัว หรือชุดน้ำหนักบรรทุก</p><a href="https://www.concrete.org/">American Concrete Institute ↗</a></section></div>
-<article hidden></article><footer>RC Studio · เอกสารเพื่อการศึกษาเท่านั้น ไม่ใช่เอกสารทางการของ ACI หรือผลรับรองการออกแบบ โปรดตรวจสอบกับมาตรฐานฉบับจริง</footer></main>
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
-<script>
-function solve(b,h,d,fc,fy,A){
-const beta=Math.max(.65,.85-.05*Math.max(0,fc-28)/7),K=.85*fc*b*beta,B=600*A,y=fy/200000
-let lo=0,hi=d
-for(let i=0;i<70;i++){let x=(lo+hi)/2;if(K*x>A*Math.min(fy,600*(d-x)/x))hi=x;else lo=x}
-let c=(lo+hi)/2,e=.003*(d-c)/c,fs=Math.min(fy,e*200000),a=beta*c,C=K*c/1000,T=A*fs/1000,M=C*(d-a/2)/1000,phi=.65+.25*Math.min(1,Math.max(0,(e-y)/.003)),alt=Math.min(A*fy/K,2*B*d/(B+Math.sqrt(B*B+4*K*B*d)))
-return {b,h,d,fc,fy,A,beta,y,c,e,fs,a,C,T,M,phi,alt}
-}
-const $=s=>document.querySelector(s),fmt=(x,n=2)=>x.toFixed(n)
-const params=[['b · mm',200,400,10,250],['h · mm',450,800,10,600],['d · mm',300,570,1,533],['f′c · MPa',21,56,1,28],['fᵧ · MPa',400,500,20,400],['Aₛ · mm²',400,6000,50,1200]]
-$('.controls').innerHTML=params.map(([name,min,max,step,value])=>`<label><output></output>${name}<input type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join('')
-const sliders=[...document.querySelectorAll('input[type=range]')]
-function work({b,d,fc,fy,A,beta,c,e,fs,a,C,T,M,phi,y}){
-return `<ol><li>β₁ = 0.85 − 0.05 × max(0, ${fc} − 28)/7 = ${fmt(beta,4)} ในช่วง 21–56 MPa</li><li>แก้สมดุลได้ c = ${fmt(c)} mm → a = ${fmt(beta,4)} × ${fmt(c)} = ${fmt(a)} mm</li><li>εₜ = 0.003(${d} − ${fmt(c)})/${fmt(c)} = ${fmt(e,6)} เทียบกับ εᵧ = ${fmt(y,5)}<br>fₛ = min(${fy}, 200000εₜ) = ${fmt(fs)} MPa</li><li>C = 0.85 × ${fc} × ${b} × ${fmt(a)} / 1000 = ${fmt(C)} kN<br>T = ${A} × ${fmt(fs)} / 1000 = ${fmt(T)} kN</li><li>Mₙ = ${fmt(C)} × (${d} − ${fmt(a)}/2) / 1000 = ${fmt(M)} kN·m</li><li>φ = 0.65 + 0.25 × clamp((εₜ − εᵧ)/0.003, 0, 1) = ${fmt(phi,4)}<br>จำกัดค่าภายใน clamp ให้อยู่ระหว่าง 0 กับ 1 ก่อนคูณ<br>φMₙ = ${fmt(phi*M)} kN·m ${e<y+.003?'(เพื่อเปรียบเทียบเท่านั้น ไม่ผ่านเกณฑ์ความเหนียว)':''}</li></ol><footer>แสดงค่าปัดเศษ แต่คำนวณด้วยค่าก่อนปัด · 1 MPa = 1 N/mm²</footer>`
-}
-function render(){
-sliders[2].max=+sliders[1].value-30
-let r=solve(...sliders.map(s=>+(s.previousElementSibling.value=s.value)))
-let {b,h,d,c,a,C,T,M,phi,e,y,alt}=r,k=Math.min(210/h,138/b),w=b*k,D=d*k,H=h*k,N=c*k,L=a*k,u=78/Math.max(.003,e)
-let label=(x,Y,v)=>`<text x="${x}" y="${Y}" fill="currentColor" text-anchor="middle">${v}</text>`
-$('svg').innerHTML=`<g font-size="15">${label(90,25,'Section')+label(270,25,'Strain')+label(451,25,'Forces')}<g transform="translate(0 65)">
-<rect x="${90-w/2}" width="${w}" height="${H}" stroke="currentColor" fill="#829bb5" fill-opacity=".14"/>
-<rect x="${90-w/2}" width="${w}" height="${L}" fill="#e59a45" opacity=".8"/>
-${[-1,0,1].map(j=>`<circle cx="${90+j*w*.32}" cy="${D}" r="${3+Math.sqrt(r.A)/19}" fill="#168bbc"/>`).join('')}
-<path d="M12 ${N}H365 M12 ${D}H528" stroke="currentColor" stroke-dasharray="4 5" opacity=".6"/>
-<path d="M270 0H${270-.003*u}L270 ${N}Z" fill="#e59a45" opacity=".7"/><path d="M270 ${N}V${D}H${270+e*u}Z" fill="#168bbc" opacity=".6"/>
-<path d="M270 0V${H} M${270-.003*u} 0L${270+e*u} ${D}" stroke="currentColor" fill="none"/>
-<rect x="386" width="45" height="${L}" fill="#e59a45" opacity=".6"/>
-<path d="M515 ${L/2}h-106l9 -6m-9 6l9 6" stroke="#dc862a" stroke-width="3" fill="none"/>
-<path d="M409 ${D}h106l-9 -6m9 6l-9 6" stroke="#168bbc" stroke-width="3" fill="none"/>
-${label(90,-10,'b = '+b)+label(270,-10,'0.003')+label(470,L/2-10,'C '+fmt(C,1)+' kN')+label(458,D+21,'T '+fmt(T,1)+' kN')+label(278,D+21,'εₜ '+fmt(e,5))+label(180,N+5,'c')+label(90,H+23,'h = '+h+' mm')}</g></g>`
-$('.stats').innerHTML=[['c · mm',fmt(c)],['a · mm',fmt(a)],['φ',fmt(phi,3)],['φMₙ · kN·m',fmt(phi*M)]].map(([t,v])=>`<div>${t}<strong>${v}</strong></div>`).join('')
-let ok=e>=y+.003
-$('#status').innerHTML=`<div class="note ${ok?'':'warn'}"><b>${ok?'Tension-controlled':e<=y?'Compression-controlled':'Transition'}</b> · εₜ = ${fmt(e,6)} ${ok?'≥':'&lt;'} ${fmt(y+.003,5)}<br>${ok?'เข้าเกณฑ์ความเหนียวตาม §9.3.3.1 เท่านั้น':'ไม่ผ่าน §9.3.3.1 สำหรับคานกรณีนี้ ลองลด Aₛ หรือเพิ่ม d'} · ${e>=y?'เหล็กครากแล้ว':'เหล็กยังไม่คราก'}</div>`
-$('#steps').innerHTML=work(r)
-$('#check').textContent='รากที่ใช้ได้ c = '+fmt(alt,5)+' mm · ผลต่าง '+Math.abs(alt-c).toExponential(2)+' mm'
-}
-sliders.forEach(s=>s.oninput=render)
-$('#reset').onclick=()=>{sliders[2].max=570;sliders.forEach((s,i)=>s.value=params[i][4]);render()}
-$('#double').onclick=()=>{sliders[5].value=2400;render()}
-render()
-function quiz(){
-let pick=a=>a[Math.floor(Math.random()*a.length)],b=pick([250,300,350]),d=pick([480,520,560]),A=pick([900,1100,1350,1500]),fc=pick([28,35,42]),r=solve(b,d+60,d,fc,400,A)
-$('#problem').textContent=`b = ${b} mm, d = ${d} mm, Aₛ = ${A} mm², f′c = ${fc} MPa, fᵧ = 400 MPa · คลาดเคลื่อนได้ 1% ใช้สมมติฐานเดียวกับห้องทดลอง`
-$('#answer').open=false;$('#feedback').textContent='';$('#solution').innerHTML=work(r)
-let tasks=[['a (mm)',r.a,'ตั้ง C = T แล้วตรวจการคราก'],['c (mm)',r.c,'หาร a ด้วย β₁'],['εₜ',r.e,'ใช้สามเหลี่ยมคล้าย ใส่ทศนิยม 6 ตำแหน่ง'],['φMₙ (kN·m)',r.M*r.phi,'ตรวจ φ และการแปลงหน่วย N·mm เป็น kN·m']]
-$('#quiz').innerHTML=tasks.map(([name])=>`<label><span>${name}</span><input type="number" step="any"> <em></em></label>`).join('')
-$('#grade').onclick=()=>{let n=0;document.querySelectorAll('#quiz input').forEach((el,i)=>{let good=Math.abs(el.valueAsNumber/tasks[i][1]-1)<=.01;if(good)n++;el.nextElementSibling.textContent=good?'✓ ถูกต้อง':tasks[i][2]});$('#feedback').textContent=n+' / 4 ข้อถูกต้อง'}
-}
-quiz();$('#random').onclick=quiz
-const titles=["General","Notation and Terminology","Referenced Standards","Structural System Requirements","Loads","Structural Analysis","One-Way Slabs","Two-Way Slabs","Beams","Columns","Walls","Diaphragms","Foundations","Plain Concrete","Beam-Column and Slab-Column Joints","Connections Between Members","Anchoring to Concrete","Earthquake-Resistant Structures","Concrete: Design and Durability Requirements","Steel Reinforcement Properties, Durability, and Embedments","Strength Reduction Factors","Sectional Strength","Strut-and-Tie Method","Serviceability","Reinforcement Details","Construction Documents and Inspection","Strength Evaluation of Existing Structures"],thai='ทั่วไป สัญลักษณ์ มาตรฐาน ระบบโครงสร้าง น้ำหนักบรรทุก การวิเคราะห์ พื้นทางเดียว พื้นสองทาง คาน เสา ผนัง ไดอะแฟรม ฐานราก คอนกรีตล้วน รอยต่อ การเชื่อมต่อ สมอยึด แผ่นดินไหว คอนกรีต เหล็กเสริม ตัวคูณลดกำลัง กำลังหน้าตัด แบบจำลองแรงอัดแรงดึง การใช้งาน รายละเอียดเหล็ก เอกสาร การประเมิน'.split(' ')
-$('nav').innerHTML=titles.map((t,i)=>`<a href="#${i+1}">${String(i+1).padStart(2,'0')}　${thai[i]}<br>${t}</a>`).join('')
-$('#search').oninput=e=>document.querySelectorAll('nav a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())?'block':'none')
-$('#menu').onclick=()=>$('aside').classList.toggle('show')
-$('aside').onclick=e=>{if(e.target.closest('a'))$('aside').classList.remove('show')}
-$('#theme').onclick=()=>document.body.classList.toggle('dark')
-$('#mode').onclick=()=>{let t=$('#teacher');t.hidden=!t.hidden;$('#mode').textContent=t.hidden?'มุมผู้สอน':'มุมผู้เรียน';location.hash='lab';scrollTo(0,0)}
-async function route(){
-let hash=location.hash.slice(1),n=Number(hash),ref=Number.isInteger(n)&&n>=1&&n<=27,article=$('article')
-$('#lesson').hidden=ref;article.hidden=!ref
-document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(hash||'lab')))
-scrollTo(0,0)
-if(!ref){if(['theory','practice'].includes(hash))scrollTo(0,$('#'+hash).offsetTop-85);return}
-let p='Ninjaa009/ACI318-19/',file='claude/pensive-ramanujan-qrseyq/chapters/chapter-'+String(n).padStart(2,'0')+'.md'
-article.innerHTML=`<a href="#lab">← ห้องทดลอง</a>　<a href="https://github.com/${p}blob/${file}">อ่านต้นฉบับบน GitHub ↗</a><div class="note">บทสรุปเดิม · โปรดตรวจระบบหน่วยก่อนใช้สมการ</div><div id="body">กำลังเปิดบทเรียน…</div><div class="row">${n>1?'<a href="#'+(n-1)+'">← บทก่อนหน้า</a>':''} ${n<27?'<a href="#'+(n+1)+'">บทถัดไป →</a>':''}</div>`
-let target=$('#body')
-try{let res=await fetch('https://raw.githubusercontent.com/'+p+file);if(!res.ok)throw Error()
-target.innerHTML=DOMPurify.sanitize(marked.parse(await res.text()),{USE_PROFILES:{html:true}})
-target.querySelectorAll('a').forEach(a=>{let m=a.href.match(/chapter-(\d+)\.md/);if(m)a.href='#'+Number(m[1])})
-}catch{target.textContent='โหลดบทเรียนไม่ได้ กรุณาเปิดลิงก์ต้นฉบับด้านบน'}
-}
-window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
-</script></html>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC Studio • Structural Concrete</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+</head><body>
+<header><button id="menu" aria-label="เมนู">☰</button><a class="brand" href="#home">◩　RC Studio</a><button id="find">ค้นหา　Ctrl K</button><button id="font" title="ขนาดอักษร">A+</button><button id="lang" title="ภาษาเมนู">EN</button><button id="dark" title="โหมดกลางคืน">◐</button></header>
+<aside id="side"></aside><main><div id="tools" class="row"></div><div id="view"></div><footer>RC STUDIO　/　ACI 318-19　 ·　 สื่อเพื่อการศึกษา โปรดตรวจตัวบทและหน่วยก่อนใช้อ้างอิง ไม่ใช้รับรองการออกแบบ</footer></main>
+<dialog><form method="dialog" class="row"><input id="query" type="search" placeholder="ค้นหาในเนื้อหา 27 บทและบทเรียน" aria-label="ค้นหา"><button>ปิด</button></form><div id="results"></div></dialog>
+<script src="chapters.js"></script><script>const modules=new Map();function register(id,th,en,html,mount){modules.set(id,{th,en,html,mount})}</script>
+<script src="fund.js"></script>
+<script src="beam.js"></script>
+<script src="column.js"></script>
+<script src="slab.js"></script>
+<script src="detail.js"></script>
+<script src="practice.js"></script>
+<script src="review.js"></script>
+<script src="studio.js"></script></body></html>
