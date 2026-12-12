@@ -2,6 +2,18 @@
 const el=s=>document.querySelector(s),side=el('#side'),view=el('#view'),tools=el('#tools'),dialog=el('dialog');
 let prefs={done:[],stars:[],font:0};try{Object.assign(prefs,JSON.parse(localStorage.rcStudio||'{}'))}catch{}
 const save=()=>{try{localStorage.rcStudio=JSON.stringify(prefs)}catch{tools.insertAdjacentHTML('beforeend','บันทึกไม่ได้ในเบราว์เซอร์นี้')}}
+register('equations','คลังสมการ','Equations',`<section><h2>สมการจากเอกสารประกอบ</h2><p>สมการในบทสรุปอาจใช้หน่วย psi และ in. โปรดกลับไปอ่านสมมติฐานในบทที่มาทุกครั้ง โดยเฉพาะสูตรที่มีสัมประสิทธิ์ขึ้นกับระบบหน่วย</p><div class="row"><label>บทที่ <select id="eqChapter"></select></label><label>หัวข้อหรือสัญลักษณ์ <input id="eqText" type="search" placeholder="เช่น แรงเฉือน หรือ M_n"></label></div><p id="eqCount" aria-live="polite"></p><div id="eqList"></div></section>`,root=>{
+const all=chapters.flatMap((src,j)=>[...src.matchAll(/\$\$([\s\S]*?)\$\$/g)].map(m=>({n:j+1,tex:m[1],heading:src.slice(0,m.index).split('\n').filter(l=>l.startsWith('#')).at(-1).replace(/^#+\s*/,'')})))
+const chapterFilter=el('#eqChapter'),input=el('#eqText')
+chapterFilter.innerHTML='<option value="">ทั้งหมด</option>'+[...new Set(all.map(r=>r.n))].map(n=>'<option>'+n+'</option>').join('')
+function show(){
+let term=input.value.trim().toLowerCase()
+let rows=all.filter(r=>(!chapterFilter.value||r.n===+chapterFilter.value)&&(r.heading+' '+r.tex+' '+names[r.n-1]).toLowerCase().includes(term))
+el('#eqCount').textContent=rows.length+' / '+all.length+' รายการ'
+el('#eqList').innerHTML=rows.map(r=>'<article><a href="#'+r.n+'">บท '+r.n+' · '+esc(r.heading)+' ↗</a>'+(window.katex?katex.renderToString(r.tex,{displayMode:true,throwOnError:false,trust:false}):'<pre>'+esc(r.tex)+'</pre>')+'</article>').join('')
+}
+chapterFilter.onchange=input.oninput=show;show()
+})
 const txt=(a,b)=>prefs.en?b:a,ids=[...modules.keys()],names=chapters.map(x=>x.split('\n')[0].replace(/^.*?— /,''));
 const title=id=>modules.has(id)?modules.get(id)[prefs.en?'en':'th']:names[+id-1]||'RC Studio'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -14,8 +26,8 @@ side.innerHTML='<div class="eyebrow">STRUCTURAL CONCRETE</div>'+item('home',txt(
 side.scrollTop=top
 el('#lang').textContent=txt('EN','TH');el('#find').textContent=txt('ค้นหา','Search')+'　Ctrl K'
 }
-const blurbs=['ความเครียด หน้าตัดแตกร้าว และที่มาของ VQ/Ib','ลองเพิ่มเหล็กอัด เปลี่ยนเป็นคาน T และอ่านกราฟ M–κ','หมุนผิว P–Mₓ–Mᵧ และศึกษาการโก่งเดาะ','ตามเส้นทางถ่ายแรง ตรวจเฉือนทะลุ และดูการยกตัว','ระยะฝัง การโก่งตัว และสมดุลโครงถัก','โจทย์สุ่ม 12 รูปแบบ และอาคารสองชั้น','ตรวจสมการ เทียบหน่วย และดูขอบเขตผลทดสอบ']
-const teaching=['ให้ทำนายว่าแกนสะเทินเลื่อนไปทางใดเมื่อเพิ่มเหล็ก แล้วตรวจด้วยสมดุลโมเมนต์อันดับหนึ่ง','ให้คำนวณความเครียดของเหล็กอัดก่อนตัดสินว่าเหล็กครากหรือไม่','หมุนแกนดัด 90° อธิบายว่าทำไมหน้าตัดจัตุรัสที่เสริมเหล็กสมมาตรจึงให้ผลสอดคล้องกัน','ให้เปรียบเทียบ e/B ที่ต่ำกว่าและสูงกว่า 1/6 แล้วอธิบายความหมายของแรงดึงใต้ฐาน','ให้วาดแนวแรงอัดและแรงดึงก่อนเปลี่ยนความลึกของโครงถัก','ให้แบ่งกลุ่มตรวจผลรวมแรงปฏิกิริยาจากน้ำหนักทั้งชั้น เทียบกับพื้นที่รับน้ำหนักของเสาต้นเดียว','ให้คำนวณคำตอบก่อนเปิดผลทดสอบ แล้วระบุข้อสมมติที่ทั้งสองวิธีใช้ร่วมกัน']
+const blurbs=['ความเครียด หน้าตัดแตกร้าว และที่มาของ VQ/Ib','ลองเพิ่มเหล็กอัด เปลี่ยนเป็นคาน T และอ่านกราฟ M–κ','หมุนผิว P–Mₓ–Mᵧ และศึกษาการโก่งเดาะ','ตามเส้นทางถ่ายแรง ตรวจเฉือนทะลุ และดูการยกตัว','ระยะฝัง การโก่งตัว และสมดุลโครงถัก','โจทย์สุ่ม 12 รูปแบบ และอาคารสองชั้น','ตรวจสมการ เทียบหน่วย และดูขอบเขตผลทดสอบ','ค้นสมการ 90 รายการตามบทและสัญลักษณ์ พร้อมย้อนดูเงื่อนไขในบทเรียน']
+const teaching=['ให้ทำนายว่าแกนสะเทินเลื่อนไปทางใดเมื่อเพิ่มเหล็ก แล้วตรวจด้วยสมดุลโมเมนต์อันดับหนึ่ง','ให้คำนวณความเครียดของเหล็กอัดก่อนตัดสินว่าเหล็กครากหรือไม่','ตั้ง b = h แล้วหมุน 90° ผลต่างกันอย่างไรเมื่อเหล็กกระจายไม่เท่ากันทั้งสองแกน? จากนั้นหมุน 180° จากตำแหน่งเริ่มต้น ตรวจว่าแรงอัดเท่าเดิมและโมเมนต์กลับเครื่องหมาย','ให้เปรียบเทียบ e/B ที่ต่ำกว่าและสูงกว่า 1/6 แล้วอธิบายความหมายของแรงดึงใต้ฐาน','ให้วาดแนวแรงอัดและแรงดึงก่อนเปลี่ยนความลึกของโครงถัก','ให้แบ่งกลุ่มตรวจผลรวมแรงปฏิกิริยาจากน้ำหนักทั้งชั้น เทียบกับพื้นที่รับน้ำหนักของเสาต้นเดียว','ให้คำนวณคำตอบก่อนเปิดผลทดสอบ แล้วระบุข้อสมมติที่ทั้งสองวิธีใช้ร่วมกัน','เลือกสมการหนึ่งรายการ อธิบายหน่วยของแต่ละตัวแปรและเงื่อนไขที่ทำให้สมการใช้ไม่ได้']
 function home(){
 view.innerHTML=`<div class="hero"><div><div class="eyebrow">OPEN COURSE　 /　 ACI 318-19</div><h1>กลศาสตร์ของ<br>คอนกรีตเสริมเหล็ก</h1><p>เริ่มจากสมดุลแรง ทดลองกับหน้าตัด แล้วตรวจคำตอบด้วยมือ</p><a href="#fund">เริ่มจากพื้นฐาน　→</a></div>
 <svg viewBox="0 0 350 250" aria-label="ภาพประกอบคานคอนกรีตเสริมเหล็กแบบไอโซเมตริก" role="img"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#94dace" fill="none" opacity=".16"/></pattern></defs><rect width="350" height="250" fill="url(#g)"/><g stroke="#bde6e4" fill="#9fc4cd" fill-opacity=".14"><path d="M29 95l80 29v105l-80-29Z M29 95l202-76 80 29-202 76Z M109 229l202-76V48"/></g><g fill="none" stroke="#ffbf78" stroke-width="5">${[[43,114],[95,133],[43,189],[69,198],[95,208]].map(([x,y])=>'<path d="M'+x+' '+y+'l222-84"/>').join('')}</g><g stroke="#88efce" stroke-width="2" fill="none">${Array.from({length:8},(_,i)=>'<path d="M'+(37+i*27)+' '+(105-i*10.2)+'l64 23v87l-64-23Z"/>').join('')}</g></svg></div>
